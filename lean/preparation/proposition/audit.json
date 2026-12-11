@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A bivariate polynomial may be constant or independent of either variable. Both kinds are included by the same polynomial type.",
+      "clause": "single-edge-bivariate-domain",
+      "conclusion": "The coefficient field, the one variable per vertex convention and the absence of a degree cutoff agree with the conjecture.",
+      "definitions": "Example Two gives the single multifacet containing both vertices, and the two evaluation maps send the real univariate indeterminate to the respective bivariate indeterminate.",
+      "dependencies": "The correspondence uses the definition of the single edge, the polynomial ring and evaluation in the two distinct variables.",
+      "hypotheses": "The action is trivial, so the equivariance equation in the rank definitions is automatic for every choice of local factors.",
+      "nonvacuity": "The two positions are distinct, and every monomial in the two variables is a product of two local monomials with a real coefficient.",
+      "quantifiers": "Every real bivariate polynomial is quantified with the same two variable positions, and each local polynomial has one variable.",
+      "scope_and_credit": "The single edge and the use of trivial action are due to the paper. This clause fixes the specific domain of Conjecture Forty-Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty shared index set yields width zero for the zero polynomial. A nonzero polynomial needs a positive width.",
+      "clause": "ordinary-rank",
+      "conclusion": "Each summand is the product of the two factors evaluated in their respective variables. The sum of these products equals the given polynomial.",
+      "definitions": "Definition Nine specializes to a sum of products over the labels of the single facet. The common cardinality is minimized by the least feasible size predicate.",
+      "dependencies": "Specializing Definition Nine requires only the single facet and the reindexing of a finite set by its cardinality.",
+      "hypotheses": "No positivity or invariance condition beyond the fixed trivial action is imposed on the local factors for ordinary rank.",
+      "nonvacuity": "A polynomial has a finite monomial support and each monomial gives a product of one factor in each variable, so a feasible width exists.",
+      "quantifiers": "At every candidate width the decomposition chooses two families indexed by the same finite set, with one univariate polynomial per index on each side.",
+      "scope_and_credit": "This is the ordinary rank of the single edge in the paper, with one real indeterminate at each vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty decomposition certifies separability of zero. Zero factors can also be represented as empty local sums of squares.",
+      "clause": "separable-rank",
+      "conclusion": "The separable rank is the least feasible number of products of local sums of squares, as in Definition Twenty-Three.",
+      "definitions": "The local sum of squares predicate uses univariate squares. The separable decomposition applies that predicate to both factors of each summand and minimizes the shared width through the least feasible size predicate.",
+      "dependencies": "The specialization uses Definition Nine, the local cones on PDF page nineteen and Definition Twenty-Three, with the trivial action fixed.",
+      "hypotheses": "A polynomial is in the required separable cone exactly when it has a decomposition whose local factors belong to the local sums of squares cones.",
+      "nonvacuity": "Separability itself witnesses a feasible width. Expanding the product of the two local sums of squares expresses each separable summand as a global sum of squares.",
+      "quantifiers": "For every common inner label, both associated factors must admit finite local sums of squares. The two local certificates may have independent lengths.",
+      "scope_and_credit": "This clause uses the authors’ local sums of squares cones as specified in their conjecture and preserves the distinction between local factors and global squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty square family includes the zero polynomial, and the one member family consisting of the constant one includes the polynomial one.",
+      "clause": "global-sums-of-squares",
+      "conclusion": "This gives the global sum of squares predicate that guards the third comparison in the conjecture.",
+      "definitions": "The sum defining the global cone squares each bivariate polynomial and adds the results over the finite family.",
+      "dependencies": "This predicate uses ordinary polynomial powers and finite sums. The separate rank definition later minimizes a common decomposition width.",
+      "hypotheses": "The ambient ring is the real bivariate polynomial ring. The sole membership test is a finite sum of polynomial squares.",
+      "nonvacuity": "Every polynomial qualifying under the third comparison has a finite family of square roots by its domain hypothesis.",
+      "quantifiers": "The global domain predicate chooses one natural size and a finite family of arbitrary bivariate polynomial square roots.",
+      "scope_and_credit": "The global sum of squares cone is the domain stated by the authors for the third part of Conjecture Forty-Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty inner index set yields a zero root at every outer pair, and an empty outer factor gives a zero total sum. These possibilities include exactly zero at width zero.",
+      "clause": "sums-of-squares-rank",
+      "conclusion": "The least inner width across all such representations is the sum of squares rank. Both outer cardinalities may vary independently when taking this minimum.",
+      "definitions": "In Definition Thirty-One the root family is indexed by the Cartesian product of the local outer sets. Each factor depends only on the outer index from its own variable and the shared inner index.",
+      "dependencies": "The finite product family and Definition Thirty-One specialize directly by reindexing the single facet and the two finite outer sets.",
+      "hypotheses": "The width is feasible when summing the squares of the inner sums gives the polynomial. The local factors are real univariate polynomials of arbitrary finite degree.",
+      "nonvacuity": "Expand each root of a global sum of squares into finitely many products. Assign each root its own diagonal outer pair and disjoint block of inner indices and set unused factors to zero. This gives a feasible common inner width.",
+      "quantifiers": "For each candidate width there are two independently sized finite outer index sets and one common inner set. The sum of squares ranges over every outer pair.",
+      "scope_and_credit": "This is the authors’ sum of squares rank for the single edge with trivial action. Its shared factorization runs across a whole family of roots.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same quantifiers apply to zero, constants and polynomials supported on one variable, as well as to higher degrees.",
+      "clause": "uniform-negated-triple",
+      "conclusion": "The target denies simultaneous satisfaction of the three implications by a single triple of functions across all degrees.",
+      "definitions": "Each least size predicate requires feasibility and comparison with every feasible natural size. The three rank expressions therefore use attained minima.",
+      "dependencies": "The logical correspondence distributes the three separately guarded comparisons inside a single universal quantifier, preserving exactly the outer negation and the conjunction.",
+      "hypotheses": "Each comparison has its own domain guard. The first two require separability, while the third requires global sums of squares.",
+      "nonvacuity": "The ordinary rank always exists. The separable rank exists on its cone and the sum of squares rank exists on the global cone. Each implication thus reaches actual least sizes on its own domain.",
+      "quantifiers": "A single negation precedes the joint existence of three natural number functions. The universal polynomial quantifier lies inside their scope and covers arbitrary finite degree.",
+      "scope_and_credit": "This is the combined statement of Conjecture Forty-Six from the paper, credited to its three authors. The adjacent corollary covers a growing variable count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both widths are zero, so this comparison holds for every natural valued first function at that input.",
+      "clause": "bound-i-separable-from-ordinary",
+      "conclusion": "The inequality places the separable rank on the lesser than or equal side and the first function evaluated at the ordinary rank on the bounding side.",
+      "definitions": "Ordinary width minimizes all real separations into univariate factors, and separable width minimizes only those with each local factor a sum of squares.",
+      "dependencies": "This part uses the ordinary and separable decomposition predicates and the shared least feasible size predicate.",
+      "hypotheses": "The guard is membership in the local sums of squares separable cone. On that domain both minima exist.",
+      "nonvacuity": "The polynomial one is separable and both relevant widths are one. This domain is nonempty and feasibility supplies actual minima throughout it.",
+      "quantifiers": "For every separable polynomial the first implication ranges over the least ordinary and least separable widths, using the first function chosen in the outer triple.",
+      "scope_and_credit": "This is part one of the combined conjecture by De las Cuevas, Klingler, and Netzer, specializing their ordinary and separable ranks to the single edge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial has its two relevant widths zero and obeys the inequality. The finite outer product includes independent sizes even in the zero case.",
+      "clause": "bound-ii-separable-from-sums-of-squares",
+      "conclusion": "The inequality places separable rank below or equal to the second function evaluated at the sum of squares rank.",
+      "definitions": "The input rank minimizes the common width of the family of roots indexed by the outer Cartesian product. The output rank minimizes the length of a sum of products of local sums of squares.",
+      "dependencies": "This part uses the two positive rank definitions and the inclusion of the separable cone in the global sums of squares cone.",
+      "hypotheses": "The guard is the separable cone. Expanding products of local sums of squares puts every such polynomial in the global sum of squares cone as well.",
+      "nonvacuity": "A separable decomposition exists by the domain guard. Its global sum of squares expansion and the finite common width construction supply a feasible sum of squares rank.",
+      "quantifiers": "For every separable polynomial the second implication ranges over the least sum of squares and least separable widths, using the second function chosen in the outer triple.",
+      "scope_and_credit": "This is part two of the combined conjecture, using the authors’ distinct roles for the separable and sum of squares ranks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero the ranks both vanish, and the inequality is valid because the third function has natural values.",
+      "clause": "bound-iii-sums-of-squares-from-ordinary",
+      "conclusion": "The inequality places the sum of squares rank below or equal to the third function evaluated at the ordinary rank.",
+      "definitions": "The ordinary rank counts the least number of products of univariate polynomials. The sum of squares rank counts the least common inner width for the full family of roots.",
+      "dependencies": "The comparison applies Definition Nine and Definition Thirty-One after specializing to one facet with trivial group action.",
+      "hypotheses": "The guard is any finite sum of bivariate polynomial squares. A separable decomposition is unnecessary for this comparison.",
+      "nonvacuity": "Every global square certificate permits a finite shared width, and every polynomial has finite ordinary width by monomial expansion. Both least widths are attained.",
+      "quantifiers": "For every global sum of squares the third implication ranges over the least ordinary width and the least sum of squares width, using the third function chosen in the outer triple.",
+      "scope_and_credit": "This is part three of the combined conjecture and uses the global sum of squares domain explicitly stated by the original authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2e72bd5fe5c88af54a76cad025b0e7864ba5e749da57fc2d4aa35281d8db2df",
+  "repository": "lean4human/L4H-20261211-101716-3A9C-DegreeIndependentBivariatePolynomialRankBounds",
+  "reviewer_operation": "site-review-Gq7uLD8R1cvACDDFGVm1rdvS0KsD9UlJxFsiC83-EzQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the full combined statement of Conjecture Forty-Six, including the single edge, two distinct real variables of arbitrary degree, one outer negation over three uniform functions, ordinary and separable rank, the global sums of squares domain and the shared inner width rank. Each of the three comparisons appears with its original direction and its independent domain guard. Feasibility on these domains makes the least-size implications equivalent to comparisons of the stated ranks. The preceding corollary and the paper’s separate Question Thirty-Eight do not supply a resolution of this conjecture.",
+  "source_digest": "44a983ebbcc2c058da85982be32b36fb8b76da0642ebd25f2fe944f11efa8008",
+  "target_id": "proposition"
+}

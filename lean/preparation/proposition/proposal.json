@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p\\in\\mathbb{R}[x,y]$ have arbitrary degree, with one variable at each vertex of the single edge and the trivial group action.",
+      "id": "single-edge-bivariate-domain",
+      "lean_fragment": "  let Univariate := Polynomial ℝ\n  let Bivariate := MvPolynomial (Fin 2) ℝ\n  let inX : Univariate → Bivariate :=\n    Polynomial.eval₂ (MvPolynomial.C : ℝ →+* Bivariate) (MvPolynomial.X (0 : Fin 2))\n  let inY : Univariate → Bivariate :=\n    Polynomial.eval₂ (MvPolynomial.C : ℝ →+* Bivariate) (MvPolynomial.X (1 : Fin 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary rank $r(p)$ is the least $r$ with a decomposition\n$$p(x,y)=\\sum_{j=1}^{r}a_j(x)b_j(y),\\qquad a_j,b_j\\in\\mathbb{R}[z].$$",
+      "id": "ordinary-rank",
+      "lean_fragment": "  let ordinaryDecomposition : Bivariate → ℕ → Prop := fun p r =>\n    ∃ a b : Fin r → Univariate,\n      p = Finset.sum Finset.univ (fun j => inX (a j) * inY (b j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A polynomial is separable if such a decomposition exists with every $a_j$ and $b_j$ a finite sum of squares of real univariate polynomials. The separable rank $s(p)$ is the least length of such a decomposition.",
+      "id": "separable-rank",
+      "lean_fragment": "  let localSos : Univariate → Prop := fun p =>\n    ∃ n : ℕ, ∃ q : Fin n → Univariate,\n      p = Finset.sum Finset.univ (fun j => q j ^ 2)\n  let globalSos : Bivariate → Prop := fun p =>\n    ∃ n : ℕ, ∃ q : Fin n → Bivariate,\n      p = Finset.sum Finset.univ (fun j => q j ^ 2)\n  let ordinaryDecomposition : Bivariate → ℕ → Prop := fun p r =>\n    ∃ a b : Fin r → Univariate,\n      p = Finset.sum Finset.univ (fun j => inX (a j) * inY (b j))\n  let separableDecomposition : Bivariate → ℕ → Prop := fun p r =>\n    ∃ a b : Fin r → Univariate,\n      (∀ j : Fin r, localSos (a j) ∧ localSos (b j)) ∧\n      p = Finset.sum Finset.univ (fun j => inX (a j) * inY (b j))\n  let sosDecomposition : Bivariate → ℕ → Prop := fun p r =>\n    ∃ m n : ℕ, ∃ a : Fin m → Fin r → Univariate, ∃ b : Fin n → Fin r → Univariate,\n      p = Finset.sum Finset.univ (fun u : Fin m =>\n        Finset.sum Finset.univ (fun v : Fin n =>\n          (Finset.sum Finset.univ (fun j : Fin r => inX (a u j) * inY (b v j))) ^ 2))\n  let isSeparable : Bivariate → Prop := fun p =>\n    ∃ r : ℕ, separableDecomposition p r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sum-of-squares polynomial is a finite sum of squares of real bivariate polynomials.",
+      "id": "global-sums-of-squares",
+      "lean_fragment": "  let globalSos : Bivariate → Prop := fun p =>\n    ∃ n : ℕ, ∃ q : Fin n → Bivariate,\n      p = Finset.sum Finset.univ (fun j => q j ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sum-of-squares polynomial is a finite sum of squares of real bivariate polynomials. The sum-of-squares rank $t(p)$ is the least $r$ for which there are finite sets $U,V$ and univariate real polynomials $a_{u,j},b_{v,j}$ satisfying\n$$p(x,y)=\\sum_{u\\in U}\\sum_{v\\in V}\\left(\\sum_{j=1}^{r}a_{u,j}(x)b_{v,j}(y)\\right)^2.$$\nEvery pair of outer indices uses the same inner length $r$. The factor $a_{u,j}$ uses only the first outer index and the factor $b_{v,j}$ uses only the second. The rank minimizes the inner length. Every separable polynomial is a sum of squares, by expanding the products of the local sums of squares.",
+      "id": "sums-of-squares-rank",
+      "lean_fragment": "  let sosDecomposition : Bivariate → ℕ → Prop := fun p r =>\n    ∃ m n : ℕ, ∃ a : Fin m → Fin r → Univariate, ∃ b : Fin n → Fin r → Univariate,\n      p = Finset.sum Finset.univ (fun u : Fin m =>\n        Finset.sum Finset.univ (fun v : Fin n =>\n          (Finset.sum Finset.univ (fun j : Fin r => inX (a u j) * inY (b v j))) ^ 2))\n  let isSeparable : Bivariate → Prop := fun p =>\n    ∃ r : ℕ, separableDecomposition p r\n  let hasLeastSize : (ℕ → Prop) → ℕ → Prop := fun feasible r =>\n    feasible r ∧ ∀ s : ℕ, feasible s → r ≤ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p\\in\\mathbb{R}[x,y]$ have arbitrary degree, with one variable at each vertex of the single edge and the trivial group action. Write $r(p)$ for its ordinary rank, $s(p)$ for its separable rank with respect to the local sum-of-squares cones, and $t(p)$ for its sum-of-squares rank. The conjecture is that there is **no** triple of functions $f,g,h\\colon\\mathbb{N}\\to\\mathbb{N}$ for which all three of the following bounds hold on their stated domains:\n\n1. $s(p)\\le f(r(p))$ for every separable $p$.\n2. $s(p)\\le g(t(p))$ for every separable $p$.\n3. $t(p)\\le h(r(p))$ for every sum-of-squares $p$.\n\nThe same functions must work across all degrees.",
+      "id": "uniform-negated-triple",
+      "lean_fragment": "  let hasLeastSize : (ℕ → Prop) → ℕ → Prop := fun feasible r =>\n    feasible r ∧ ∀ s : ℕ, feasible s → r ≤ s\n  ¬ ∃ f g h : ℕ → ℕ, ∀ p : Bivariate,\n    (isSeparable p → ∀ r s : ℕ,\n      hasLeastSize (ordinaryDecomposition p) r →\n      hasLeastSize (separableDecomposition p) s →\n      s ≤ f r) ∧\n    (isSeparable p → ∀ t s : ℕ,\n      hasLeastSize (sosDecomposition p) t →\n      hasLeastSize (separableDecomposition p) s →\n      s ≤ g t) ∧\n    (globalSos p → ∀ r t : ℕ,\n      hasLeastSize (ordinaryDecomposition p) r →\n      hasLeastSize (sosDecomposition p) t →\n      t ≤ h r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $s(p)\\le f(r(p))$ for every separable $p$.",
+      "id": "bound-i-separable-from-ordinary",
+      "lean_fragment": "    (isSeparable p → ∀ r s : ℕ,\n      hasLeastSize (ordinaryDecomposition p) r →\n      hasLeastSize (separableDecomposition p) s →\n      s ≤ f r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $s(p)\\le g(t(p))$ for every separable $p$.",
+      "id": "bound-ii-separable-from-sums-of-squares",
+      "lean_fragment": "    (isSeparable p → ∀ t s : ℕ,\n      hasLeastSize (sosDecomposition p) t →\n      hasLeastSize (separableDecomposition p) s →\n      s ≤ g t) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. $t(p)\\le h(r(p))$ for every sum-of-squares $p$.",
+      "id": "bound-iii-sums-of-squares-from-ordinary",
+      "lean_fragment": "    (globalSos p → ∀ r t : ℕ,\n      hasLeastSize (ordinaryDecomposition p) r →\n      hasLeastSize (sosDecomposition p) t →\n      t ≤ h r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-158c2e5304b3c9c642def42ac163d9720f07dbc5",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the absence of one triple of degree independent rank bounds for real bivariate polynomials, with the first two bounds on separable polynomials and the third on all sums of squares.",
+      "credit": "Gemma De las Cuevas, Andreas Klingler, and Tim Netzer formulate the conjecture and define the three ranks. Their preceding corollary establishes rank separations in the setting with a growing number of variables per block.",
+      "motivation": "The paper establishes rank separations for polynomials of degree four by increasing the number of variables in each block. The authors ask whether rank separation persists when each of the two blocks has one variable and the degree is unrestricted.",
+      "statement": "Let $p\\in\\mathbb{R}[x,y]$ have arbitrary degree, with one variable at each vertex of the single edge and the trivial group action. Write $r(p)$ for its ordinary rank, $s(p)$ for its separable rank with respect to the local sum-of-squares cones, and $t(p)$ for its sum-of-squares rank. The conjecture is that there is **no** triple of functions $f,g,h\\colon\\mathbb{N}\\to\\mathbb{N}$ for which all three of the following bounds hold on their stated domains:\n\n1. $s(p)\\le f(r(p))$ for every separable $p$.\n2. $s(p)\\le g(t(p))$ for every separable $p$.\n3. $t(p)\\le h(r(p))$ for every sum-of-squares $p$.\n\nThe same functions must work across all degrees.",
+      "title": "Degree-independent rank bounds for bivariate polynomials"
+    },
+    "zh": {
+      "contribution": "形式化第四十六号猜想所说的三个次数无关上界不能同时成立。前两项适用于局部平方和意义下的可分多项式，第三项适用于全部平方和多项式。",
+      "credit": "猜想和三个秩的定义出自 Gemma De las Cuevas、Andreas Klingler 和 Tim Netzer。猜想之前的推论证明了每个变量块的变量数可以增长时的秩分离。",
+      "motivation": "原论文通过增加每个变量块中的变量数，在次数为四的多项式上证明了秩分离。作者接着问，当两个变量块各只有一个变量且次数不限时，秩分离是否仍然存在。",
+      "statement": "设 $p\\in\\mathbb{R}[x,y]$ 的次数任意。取一条单边，每个顶点对应一个变量，群作用为平凡作用。记 $r(p)$ 为普通秩，$s(p)$ 为相对于局部平方和锥的可分秩，$t(p)$ 为平方和秩。猜想断言，**不存在**一组三个函数 $f,g,h\\colon\\mathbb{N}\\to\\mathbb{N}$，使下列三个上界在各自的适用范围内同时成立：\n\n1. 对每个可分多项式 $p$，有 $s(p)\\le f(r(p))$。\n2. 对每个可分多项式 $p$，有 $s(p)\\le g(t(p))$。\n3. 对每个平方和多项式 $p$，有 $t(p)\\le h(r(p))$。\n\n同一组函数须对任意次数都适用。",
+      "title": "二元多项式秩的次数无关上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-101716-3A9C-DegreeIndependentBivariatePolynomialRankBounds",
+  "review_scope": {
+    "boundary_cases": "Widths are cardinalities of finite index sets, so the zero polynomial admits width zero. The empty sums evaluate to zero, and a nonzero polynomial cannot have zero width. Constants and polynomials in just one of the two variables are included.",
+    "correspondence": {
+      "conclusion": "One outer negation denies the existence of three functions that make all three comparisons hold on their respective domains for every real bivariate polynomial.",
+      "correspondence": "The two variables are distinct real indeterminates. Local factors enter through evaluation in their respective variables, finite indices are represented by their cardinalities, and feasible least sizes supply the three ranks in the conclusions.",
+      "definitions": "The single edge in Example Two specializes the ordinary rank in Definition Nine, the local sums of squares separable rank in Definition Twenty-Three, and the shared inner width for the rectangular family of square roots in Definition Thirty-One.",
+      "hypotheses": "The first and second comparisons apply to polynomials in the separable cone formed from the local sums of squares cones. The third applies to all bivariate sums of squares.",
+      "reviewer": "site-review-Gq7uLD8R1cvACDDFGVm1rdvS0KsD9UlJxFsiC83-EzQ",
+      "scope": "The graph is the single edge, its action is trivial, each block has one variable, and the target ranges over polynomials of arbitrary finite degree.",
+      "source_statement": "Conjecture Forty-Six in Section Four, subsection Three, on PDF page thirty-four asks for the nonexistence of a triple of uniform rank bounds. The conclusion on PDF page thirty-eight lists this conjecture among the open questions."
+    },
+    "dependencies": "The correspondence uses the paper’s single edge example and three rank definitions, finite reindexing, polynomial operations over the real numbers, and existence of minima of nonempty sets of natural numbers. The Lean target imports Mathlib.",
+    "domains": "The coefficient field is the real numbers. The control functions have natural number arguments and values. The ordinary rank is defined for all real bivariate polynomials, the separable rank for the stated separable cone, and the sum of squares rank on the global sums of squares cone.",
+    "nonvacuity": "Each polynomial has a finite ordinary decomposition into monomial products. Separability supplies its own finite witness and implies global membership in the sums of squares cone. A finite family of bivariate square roots can be embedded along the diagonal of a finite product of index sets, with disjoint inner blocks and zero off the diagonal, so the sum of squares rank is finite on its stated domain. Every relevant nonempty set of feasible natural sizes has a least element.",
+    "preparer": "site-publication-158c2e5304b3c9c642def42ac163d9720f07dbc5",
+    "reviewer": "site-review-Gq7uLD8R1cvACDDFGVm1rdvS0KsD9UlJxFsiC83-EzQ",
+    "source_sha256": "44a983ebbcc2c058da85982be32b36fb8b76da0642ebd25f2fe944f11efa8008",
+    "target_digest": "fbd8d1b0369d9c2c376821a6259f02cfd51136ecd34236a2eec1fb34bfa42277"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gemma De las Cuevas",
+      "Andreas Klingler",
+      "Tim Netzer"
+    ],
+    "locator": "Conjecture Forty-Six in Section Four, subsection Three, on PDF page thirty-four.",
+    "path": "README.md",
+    "prior_credit": "The conjecture and the three rank definitions are due to Gemma De las Cuevas, Andreas Klingler, and Tim Netzer. Their preceding corollary proves rank separations in the setting where the number of variables per block grows.",
+    "revision": "158c2e5304b3c9c642def42ac163d9720f07dbc5",
+    "sha256": "44a983ebbcc2c058da85982be32b36fb8b76da0642ebd25f2fe944f11efa8008"
+  },
+  "source_digest": "44a983ebbcc2c058da85982be32b36fb8b76da0642ebd25f2fe944f11efa8008",
+  "sources": {
+    "README.md": {
+      "sha256": "44a983ebbcc2c058da85982be32b36fb8b76da0642ebd25f2fe944f11efa8008"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Univariate := Polynomial ℝ\n  let Bivariate := MvPolynomial (Fin 2) ℝ\n  let inX : Univariate → Bivariate :=\n    Polynomial.eval₂ (MvPolynomial.C : ℝ →+* Bivariate) (MvPolynomial.X (0 : Fin 2))\n  let inY : Univariate → Bivariate :=\n    Polynomial.eval₂ (MvPolynomial.C : ℝ →+* Bivariate) (MvPolynomial.X (1 : Fin 2))\n  let localSos : Univariate → Prop := fun p =>\n    ∃ n : ℕ, ∃ q : Fin n → Univariate,\n      p = Finset.sum Finset.univ (fun j => q j ^ 2)\n  let globalSos : Bivariate → Prop := fun p =>\n    ∃ n : ℕ, ∃ q : Fin n → Bivariate,\n      p = Finset.sum Finset.univ (fun j => q j ^ 2)\n  let ordinaryDecomposition : Bivariate → ℕ → Prop := fun p r =>\n    ∃ a b : Fin r → Univariate,\n      p = Finset.sum Finset.univ (fun j => inX (a j) * inY (b j))\n  let separableDecomposition : Bivariate → ℕ → Prop := fun p r =>\n    ∃ a b : Fin r → Univariate,\n      (∀ j : Fin r, localSos (a j) ∧ localSos (b j)) ∧\n      p = Finset.sum Finset.univ (fun j => inX (a j) * inY (b j))\n  let sosDecomposition : Bivariate → ℕ → Prop := fun p r =>\n    ∃ m n : ℕ, ∃ a : Fin m → Fin r → Univariate, ∃ b : Fin n → Fin r → Univariate,\n      p = Finset.sum Finset.univ (fun u : Fin m =>\n        Finset.sum Finset.univ (fun v : Fin n =>\n          (Finset.sum Finset.univ (fun j : Fin r => inX (a u j) * inY (b v j))) ^ 2))\n  let isSeparable : Bivariate → Prop := fun p =>\n    ∃ r : ℕ, separableDecomposition p r\n  let hasLeastSize : (ℕ → Prop) → ℕ → Prop := fun feasible r =>\n    feasible r ∧ ∀ s : ℕ, feasible s → r ≤ s\n  ¬ ∃ f g h : ℕ → ℕ, ∀ p : Bivariate,\n    (isSeparable p → ∀ r s : ℕ,\n      hasLeastSize (ordinaryDecomposition p) r →\n      hasLeastSize (separableDecomposition p) s →\n      s ≤ f r) ∧\n    (isSeparable p → ∀ t s : ℕ,\n      hasLeastSize (sosDecomposition p) t →\n      hasLeastSize (separableDecomposition p) s →\n      s ≤ g t) ∧\n    (globalSos p → ∀ r t : ℕ,\n      hasLeastSize (ordinaryDecomposition p) r →\n      hasLeastSize (sosDecomposition p) t →\n      t ≤ h r)\n",
+    "state": "preparing",
+    "target_digest": "fbd8d1b0369d9c2c376821a6259f02cfd51136ecd34236a2eec1fb34bfa42277"
+  },
+  "target_id": "proposition"
+}
