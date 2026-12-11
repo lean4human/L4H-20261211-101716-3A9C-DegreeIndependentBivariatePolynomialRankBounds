@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101716-3A9C-DegreeIndependentBivariatePolynomialRankBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p\\in\\mathbb{R}[x,y]$ have arbitrary degree, with one variable at each vertex of the single edge and the trivial group action. Write $r(p)$ for its ordinary rank, $s(p)$ for its separable rank with respect to the local sum-of-squares cones, and $t(p)$ for its sum-of-squares rank. The conjecture is that there is **no** triple of functions $f,g,h\\colon\\mathbb{N}\\to\\mathbb{N}$ for which all three of the following bounds hold on their stated domains:\n\n1. $s(p)\\le f(r(p))$ for every separable $p$.\n2. $s(p)\\le g(t(p))$ for every separable $p$.\n3. $t(p)\\le h(r(p))$ for every sum-of-squares $p$.\n\nThe same functions must work across all degrees.",
+          "title": "Degree-independent rank bounds for bivariate polynomials",
+          "value": "Tests whether the ordinary, separable, and sum-of-squares ranks can satisfy the three stated uniform bounds simultaneously when there are two variables and arbitrary degree."
+        },
+        "zh": {
+          "statement": "设 $p\\in\\mathbb{R}[x,y]$ 的次数任意。取一条单边，每个顶点对应一个变量，群作用为平凡作用。记 $r(p)$ 为普通秩，$s(p)$ 为相对于局部平方和锥的可分秩，$t(p)$ 为平方和秩。猜想断言，**不存在**一组三个函数 $f,g,h\\colon\\mathbb{N}\\to\\mathbb{N}$，使下列三个上界在各自的适用范围内同时成立：\n\n1. 对每个可分多项式 $p$，有 $s(p)\\le f(r(p))$。\n2. 对每个可分多项式 $p$，有 $s(p)\\le g(t(p))$。\n3. 对每个平方和多项式 $p$，有 $t(p)\\le h(r(p))$。\n\n同一组函数须对任意次数都适用。",
+          "title": "二元多项式秩的次数无关上界",
+          "value": "判定变量固定为两个且次数任意时，普通秩、可分秩和平方和秩能否同时满足猜想所列的三个一致上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gemma De las Cuevas",
+          "Andreas Klingler",
+          "Tim Netzer"
+        ],
+        "locator": "Conjecture Forty-Six in Section Four, subsection Three, on PDF page thirty-four.",
+        "path": "README.md",
+        "prior_credit": "The conjecture and the three rank definitions are due to Gemma De las Cuevas, Andreas Klingler, and Tim Netzer. Their preceding corollary proves rank separations in the setting where the number of variables per block grows.",
+        "revision": "158c2e5304b3c9c642def42ac163d9720f07dbc5",
+        "sha256": "44a983ebbcc2c058da85982be32b36fb8b76da0642ebd25f2fe944f11efa8008"
+      },
+      "state": "preparing",
+      "target_digest": "fbd8d1b0369d9c2c376821a6259f02cfd51136ecd34236a2eec1fb34bfa42277"
+    }
+  }
 }
