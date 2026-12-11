@@ -24,6 +24,30 @@
           "value": "判定变量固定为两个且次数任意时，普通秩、可分秩和平方和秩能否同时满足猜想所列的三个一致上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Widths are cardinalities of finite index sets, so the zero polynomial admits width zero. The empty sums evaluate to zero, and a nonzero polynomial cannot have zero width. Constants and polynomials in just one of the two variables are included.",
+        "correspondence": {
+          "conclusion": "One outer negation denies the existence of three functions that make all three comparisons hold on their respective domains for every real bivariate polynomial.",
+          "correspondence": "The two variables are distinct real indeterminates. Local factors enter through evaluation in their respective variables, finite indices are represented by their cardinalities, and feasible least sizes supply the three ranks in the conclusions.",
+          "definitions": "The single edge in Example Two specializes the ordinary rank in Definition Nine, the local sums of squares separable rank in Definition Twenty-Three, and the shared inner width for the rectangular family of square roots in Definition Thirty-One.",
+          "hypotheses": "The first and second comparisons apply to polynomials in the separable cone formed from the local sums of squares cones. The third applies to all bivariate sums of squares.",
+          "reviewer": "site-review-Gq7uLD8R1cvACDDFGVm1rdvS0KsD9UlJxFsiC83-EzQ",
+          "scope": "The graph is the single edge, its action is trivial, each block has one variable, and the target ranges over polynomials of arbitrary finite degree.",
+          "source_statement": "Conjecture Forty-Six in Section Four, subsection Three, on PDF page thirty-four asks for the nonexistence of a triple of uniform rank bounds. The conclusion on PDF page thirty-eight lists this conjecture among the open questions."
+        },
+        "dependencies": "The correspondence uses the paper’s single edge example and three rank definitions, finite reindexing, polynomial operations over the real numbers, and existence of minima of nonempty sets of natural numbers. The Lean target imports Mathlib.",
+        "domains": "The coefficient field is the real numbers. The control functions have natural number arguments and values. The ordinary rank is defined for all real bivariate polynomials, the separable rank for the stated separable cone, and the sum of squares rank on the global sums of squares cone.",
+        "evidence": {
+          "audit_sha256": "e9353de414a9f76f5f60d862fb05db9b84bd13201dcbdbc39556ae8f6d166920",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2e72bd5fe5c88af54a76cad025b0e7864ba5e749da57fc2d4aa35281d8db2df"
+        },
+        "nonvacuity": "Each polynomial has a finite ordinary decomposition into monomial products. Separability supplies its own finite witness and implies global membership in the sums of squares cone. A finite family of bivariate square roots can be embedded along the diagonal of a finite product of index sets, with disjoint inner blocks and zero off the diagonal, so the sum of squares rank is finite on its stated domain. Every relevant nonempty set of feasible natural sizes has a least element.",
+        "preparer": "site-publication-158c2e5304b3c9c642def42ac163d9720f07dbc5",
+        "reviewer": "site-review-Gq7uLD8R1cvACDDFGVm1rdvS0KsD9UlJxFsiC83-EzQ",
+        "source_sha256": "44a983ebbcc2c058da85982be32b36fb8b76da0642ebd25f2fe944f11efa8008",
+        "target_digest": "fbd8d1b0369d9c2c376821a6259f02cfd51136ecd34236a2eec1fb34bfa42277"
+      },
       "source": {
         "authors": [
           "Gemma De las Cuevas",
@@ -36,7 +60,7 @@
         "revision": "158c2e5304b3c9c642def42ac163d9720f07dbc5",
         "sha256": "44a983ebbcc2c058da85982be32b36fb8b76da0642ebd25f2fe944f11efa8008"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fbd8d1b0369d9c2c376821a6259f02cfd51136ecd34236a2eec1fb34bfa42277"
     }
   }
